@@ -23,6 +23,8 @@
   /* ─── Typography ─── */
   --font-serif: var(--font-playfair);
   --font-sans: var(--font-dm-sans);
+  --font-hand: var(--font-caveat);
+  --color-olive: #43573B;
 
 }
 
@@ -33,6 +35,10 @@ body {
   color: var(--color-charcoal);
   font-family: var(--font-sans);
   overflow-x: hidden;
+}
+
+html:has(dialog:modal) {
+  overflow: hidden;
 }
 
 /* ─── Custom Scrollbar ─── */
@@ -120,28 +126,25 @@ body {
   );
 }
 
-/* ─── Hero scroll cue ─── */
-@keyframes cue {
-  0%,
-  100% {
-    transform: scaleY(0.5);
-    transform-origin: top;
-    opacity: 0.4;
-  }
-  50% {
-    transform: scaleY(1);
-    opacity: 1;
-  }
+/* The prints in Haylee's class album */
+.print {
+  background: var(--color-warm-white);
+  padding: clamp(8px, 1vw, 12px);
+  box-shadow: 0 1px 2px #3d2b1f1a, 0 12px 24px -12px #3d2b1f40;
 }
 
-.animate-cue {
-  animation: cue 2.4s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-cue {
-    animation: none;
-  }
+.taped::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 38%;
+  height: clamp(20px, 2.4vw, 32px);
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(3deg);
+  background: repeating-linear-gradient(90deg, #fff2 0 1px, transparent 1px 3px), #e6cc99cf;
+  clip-path: polygon(0 0, 100% 0, 98% 22%, 100% 35%, 98% 55%, 100% 75%, 98% 100%, 0 100%, 2% 80%, 0 70%, 2% 50%, 0 35%, 2% 15%);
+  pointer-events: none;
 }
 
 /* Holiday stationery: existing flour/ink palette, with evergreen and cranberry. */
