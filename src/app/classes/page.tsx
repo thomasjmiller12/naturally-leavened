@@ -7,6 +7,7 @@ import { ClassPrice, HolidayOffer } from "@/components/seasonal/Holiday";
 import { HAYLEE_PHONE_LABEL, HAYLEE_SMS_HREF } from "@/lib/contact";
 import { TAKEAWAYS } from "@/lib/takeaways";
 import { PHOTOS } from "@/lib/class-photos";
+import { CLASS_SIZE } from "@/lib/class-schedule";
 import styles from "./Classes.module.css";
 
 export const metadata = { title: "Sourdough classes in Castro Valley | Naturally Leavened" };
@@ -22,7 +23,8 @@ export default function ClassesPage() {
               Sourdough <em className="script">classes</em>
             </h1>
             <p className="mt-6 max-w-sm text-base sm:text-[17px] leading-relaxed">
-              Three hours in Castro Valley, CA, with 2–4 bakers. Beginners are welcome.
+              Three hours in Castro Valley, CA, with{" "}
+              <span className="whitespace-nowrap">{CLASS_SIZE} bakers.</span> Beginners are welcome.
             </p>
             <p className="mt-3 mb-5 font-semibold text-brown-dark">
               <ClassPrice />

@@ -114,7 +114,10 @@ export default function UpcomingSessions() {
           })}
         </ul>
       )}
-      <div className="mt-6 flex flex-wrap gap-5">
+      <p className="mt-5 text-pretty text-sm leading-relaxed">
+        New class dates are released at the end of each month.
+      </p>
+      <div className="mt-3 flex flex-wrap gap-5">
         <a
           href={FULL_CALENDAR_URL}
           target="_blank"

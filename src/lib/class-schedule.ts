@@ -1,3 +1,5 @@
+export const CLASS_SIZE = "4–5";
+
 export type Session = {
   start: string;
   durationMins: number;

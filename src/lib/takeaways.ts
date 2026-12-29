@@ -1,9 +1,5 @@
-// The single canonical "you'll walk away with" list. Shared by the home
-// page (InTheClass) and the Classes page so the two always match — edit here.
 export const TAKEAWAYS = [
-  "Your own starter, alive and bubbling",
+  "A live sourdough starter",
   "The loaf you shaped, ready for your oven",
-  "A feeding & recipe card to take home",
-  "The confidence to bake without a net",
-  "A few new friends who love bread too",
+  "A recipe card with starter feeding instructions",
 ] as const;
