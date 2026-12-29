@@ -54,21 +54,19 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-colors ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-colors border-b border-golden/35 ${
           scrolled
             ? "bg-cream/95 backdrop-blur-md shadow-[0_1px_0_rgba(212,163,115,0.2)]"
-            : HOLIDAY_OFFER_ENABLED
-              ? "bg-cream/95"
-              : "bg-transparent"
+            : "bg-cream"
         }`}
       >
         <HolidayStrip />
         <nav
-          className={`max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between motion-safe:transition-[padding] ${scrolled ? "py-3" : "py-5"}`}
+          className={`w-[var(--sheet)] mx-auto flex items-center justify-between motion-safe:transition-[height] ${scrolled ? "h-16" : "h-[var(--masthead)]"}`}
         >
           {/* Logo / Brand */}
-          <Link href="/" className="relative flex items-center gap-3">
-            <div className="relative w-10 h-10 rounded-full overflow-hidden">
+          <Link href="/" className="flex items-center gap-2.5 font-serif text-[clamp(22px,2vw,33px)] leading-none tracking-[-0.035em] whitespace-nowrap text-brown-dark">
+            <div className="relative size-9 sm:size-11 rounded-full overflow-hidden mix-blend-multiply sepia">
               <Image
                 src="/images/logo.jpg"
                 alt=""
@@ -78,25 +76,18 @@ export default function Header() {
                 loading="eager"
               />
             </div>
-            <div>
-              <span className="font-serif text-lg sm:text-xl tracking-wide text-brown-dark">
-                Naturally{" "}
-              </span>
-              <span className="font-serif text-lg sm:text-xl italic text-brown-medium">
-                Leavened
-              </span>
-            </div>
+            <span>Naturally <em>Leavened</em></span>
             {HOLIDAY_OFFER_ENABLED && <WinterSprig className="holiday-brand-sprig" />}
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-6 xl:gap-9">
+          <div className="hidden lg:flex items-center gap-[clamp(18px,2.2vw,42px)]">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 aria-current={pathname === link.href ? "page" : undefined}
-                className="text-[15px] font-medium text-brown-medium hover:text-olive hover:underline underline-offset-8 decoration-golden aria-[current=page]:underline"
+                className="text-sm font-medium text-brown-medium hover:text-olive hover:underline underline-offset-8 decoration-golden aria-[current=page]:underline"
               >
                 {link.label}
               </Link>
@@ -136,7 +127,7 @@ export default function Header() {
       <dialog
         ref={menu}
         aria-label="Site navigation"
-        className="inset-0 h-dvh w-full max-h-none max-w-none bg-cream text-brown-dark"
+        className="inset-0 h-dvh w-full max-h-none max-w-none bg-cream text-brown-dark bg-[image:var(--paper-art)] bg-[length:auto_120%] bg-center"
       >
         <button
           type="button"

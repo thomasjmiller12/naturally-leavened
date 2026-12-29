@@ -14,6 +14,7 @@ export default function Testimonials() {
             alt="Slices of sourdough on a striped linen towel"
             width={480}
             height={640}
+            loading="eager"
             sizes="240px"
           />
         </div>

@@ -3,6 +3,7 @@ import { navLinks } from "@/lib/navigation";
 import { WinterSprig } from "@/components/seasonal/Holiday";
 import { HOLIDAY_OFFER_ENABLED } from "@/lib/holiday";
 import { CHRISTMAS_BAKERY_ENABLED } from "@/lib/christmas";
+import { HAYLEE_PHONE_LABEL, HAYLEE_SMS_HREF } from "@/lib/contact";
 
 export default function Footer() {
   return (
@@ -11,7 +12,7 @@ export default function Footer() {
       <div className="h-px bg-gradient-to-r from-transparent via-golden/40 to-transparent" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           {/* Brand */}
           <div>
             {HOLIDAY_OFFER_ENABLED && (
@@ -31,7 +32,7 @@ export default function Footer() {
           {/* Navigation */}
           <div>
             <h4 className="font-semibold text-golden mb-5">Explore</h4>
-            <nav className="flex flex-col gap-3">
+            <nav className="grid grid-cols-2 gap-3 md:flex md:flex-col">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
@@ -62,10 +63,10 @@ export default function Footer() {
               Ask about a private class
             </Link>
             <a
-              href="sms:+13855390544"
+              href={HAYLEE_SMS_HREF}
               className="inline-flex items-center text-sm text-cream/80 hover:text-golden"
             >
-              Text (385) 539-0544
+              Text {HAYLEE_PHONE_LABEL}
             </a>
             <div className="mt-6 flex items-center gap-3">
               <a
@@ -104,8 +105,7 @@ export default function Footer() {
         {/* Bottom */}
         <div className="mt-16 pt-8 border-t border-cream/10">
           <p className="text-xs text-cream/70">
-            &copy; {new Date().getFullYear()} Naturally Leavened. Made with flour, water, salt &amp;
-            time.
+            &copy; {new Date().getFullYear()}{" "}Naturally Leavened
           </p>
         </div>
       </div>

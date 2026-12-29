@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type MouseEvent } from "react";
+import { HAYLEE_SMS_HREF } from "@/lib/contact";
 
 export default function PrivateGroups() {
   const groupSize = useRef<HTMLInputElement>(null);
@@ -21,10 +22,10 @@ export default function PrivateGroups() {
   return (
     <section
       id="private-groups"
-      className="scroll-mt-24 bg-olive text-warm-white grid md:grid-cols-2 gap-8 lg:gap-16 items-center p-6 sm:p-12 rounded-2xl"
+      className="mx-auto w-[var(--sheet)] max-w-6xl scroll-mt-24 bg-brown-deep text-warm-white grid md:grid-cols-2 gap-8 lg:gap-16 items-center p-6 sm:p-12 rounded-sm"
     >
       <div>
-        <h2 className="font-serif text-4xl tracking-tight">Private groups</h2>
+        <h2 className="font-serif text-5xl tracking-tight">Private groups</h2>
         <p className="mt-4 max-w-sm leading-relaxed">
           Want the kitchen to yourselves? Tell me how many people are coming and when you&rsquo;d
           like to bake. I&rsquo;ll get back to you with dates and pricing.
@@ -66,7 +67,7 @@ export default function PrivateGroups() {
           </a>
           <a
             onClick={checkSize}
-            href={`sms:+13855390544?body=${message}`}
+            href={`${HAYLEE_SMS_HREF}?body=${message}`}
             className="underline underline-offset-4 font-medium"
           >
             Text Haylee

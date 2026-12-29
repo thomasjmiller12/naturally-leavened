@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { CLASS_PHOTOS as photos } from "@/lib/class-photos";
+import { CLASS_PHOTOS as photos, PHOTOS } from "@/lib/class-photos";
 
 export default function ClassGallery() {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -16,38 +16,43 @@ export default function ClassGallery() {
 
   return (
     <>
-      <div className="grid grid-cols-2 sm:grid-cols-6 gap-4 lg:gap-8">
+      <div className="grid grid-cols-2 sm:grid-cols-12 gap-5 lg:gap-9">
         {photos.map((photo, i) => (
           <button
             type="button"
-            key={photo.file}
+            key={photo.src}
             aria-haspopup="dialog"
             aria-label={`Enlarge photo: ${photo.alt}`}
-            className={`print cursor-zoom-in motion-safe:transition-transform motion-safe:hover:rotate-0 focus-visible:outline-offset-4 ${
-              photo.caption
-                ? "sm:col-span-2 odd:-rotate-1 even:rotate-1 max-sm:first:col-span-2"
-                : "col-span-2 sm:col-span-3"
+            className={`print relative cursor-zoom-in odd:-rotate-1 even:rotate-1 motion-safe:transition-transform motion-safe:hover:rotate-0 focus-visible:outline-offset-4 ${
+              "wide" in photo
+                ? "col-span-2 sm:col-span-6 taped"
+                : photo === PHOTOS.starter
+                  ? "col-span-2 sm:col-span-4"
+                  : photo === PHOTOS.folding || photo === PHOTOS.mixing
+                    ? "sm:col-span-4"
+                    : "sm:col-span-3"
             }`}
             onClick={() => {
               setIndex(i);
               dialog.current?.showModal();
             }}
           >
-            <span className={`relative block ${photo.caption ? "aspect-[4/5]" : "aspect-[3/2]"}`}>
+            <span className={`relative block ${"wide" in photo ? "aspect-[4/3]" : "aspect-[4/5]"}`}>
               <Image
-                src={`/images/students/${photo.file}.webp`}
+                src={photo.src}
                 alt={photo.alt}
                 fill
+                loading={i < 2 ? "eager" : "lazy"}
                 sizes={
-                  photo.caption
-                    ? "(max-width: 640px) 90vw, (max-width: 1152px) 32vw, 350px"
-                    : "(max-width: 640px) 90vw, (max-width: 1152px) 48vw, 530px"
+                  "wide" in photo || photo === PHOTOS.starter
+                    ? "(max-width: 640px) 90vw, (max-width: 1152px) 48vw, 530px"
+                    : "(max-width: 640px) 90vw, (max-width: 1152px) 32vw, 350px"
                 }
                 className="object-cover"
               />
             </span>
             {photo.caption && (
-              <span className="block pt-2 font-hand text-2xl sm:text-3xl text-olive">
+              <span className="block pt-2 font-hand text-xl lg:text-3xl text-olive">
                 {photo.caption}
               </span>
             )}
@@ -92,8 +97,8 @@ export default function ClassGallery() {
           </div>
           <div className="relative h-[calc(100dvh-10rem)]">
             <Image
-              key={current.file}
-              src={`/images/students/${current.file}.webp`}
+              key={current.src}
+              src={current.src}
               alt={current.alt}
               fill
               className="object-contain"
@@ -108,11 +113,7 @@ export default function ClassGallery() {
             >
               Previous
             </button>
-            <button
-              type="button"
-              className="p-3 cursor-pointer hover:underline"
-              onClick={() => move(1)}
-            >
+            <button type="button" className="p-3 cursor-pointer hover:underline" onClick={() => move(1)}>
               Next
             </button>
           </div>

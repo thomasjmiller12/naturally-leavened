@@ -24,13 +24,13 @@ export default function PolaroidStack() {
         const position = (i - top + CLASS_STEPS.length) % CLASS_STEPS.length;
         return (
           <span
-            key={photo.file}
+            key={photo.src}
             aria-hidden={position !== 0}
             className={`print absolute inset-0 flex flex-col motion-safe:transition-transform ${positions[position]}`}
           >
             <span className="relative flex-1">
               <Image
-                src={`/images/students/${photo.file}.webp`}
+                src={photo.src}
                 alt={photo.alt}
                 fill
                 className="object-cover"

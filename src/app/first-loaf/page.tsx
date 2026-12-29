@@ -19,7 +19,7 @@ export default function FirstLoafPage() {
         </div>
         <div className="max-w-md">
           <h1 className="font-serif text-[clamp(2.25rem,8vw,4rem)] leading-tight text-brown-dark tracking-tight">
-            First loaf!
+            First <em className="script">loaf!</em>
           </h1>
           <p className="mt-3 text-brown-medium sm:text-lg leading-relaxed">
             My students take their dough home to bake. Here&rsquo;s what came out of their ovens.

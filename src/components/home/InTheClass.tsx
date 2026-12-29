@@ -1,92 +1,57 @@
-import Reveal from "@/components/ui/Reveal";
-import { TAKEAWAYS } from "@/lib/takeaways";
-
-const curriculum = [
-  {
-    num: "01",
-    title: "Read your starter",
-    desc: "Get to know the living culture — how to feed it, and how to tell the exact moment it's ripe to bake.",
-  },
-  {
-    num: "02",
-    title: "Hands in the dough",
-    desc: "You'll do every step yourself, with Haylee beside you to catch what your hands haven't learned yet.",
-  },
-  {
-    num: "03",
-    title: "The why, not just the how",
-    desc: "The food science behind the rise, in plain English. Understand it once and the recipe becomes optional.",
-  },
-  {
-    num: "04",
-    title: "Taste & troubleshoot",
-    desc: "Break into a fresh loaf together, and walk through the fixes for what trips up every beginner.",
-  },
-];
-
-const takeaways = TAKEAWAYS;
+import Image from "next/image";
+import Link from "next/link";
+import { PHOTOS } from "@/lib/class-photos";
 
 export default function InTheClass() {
   return (
     <section
       id="learn"
-      className="scroll-mt-24 max-w-7xl mx-auto px-6 lg:px-8 py-20 lg:py-30"
+      className="mx-auto grid w-[var(--sheet)] scroll-mt-20 items-center justify-between gap-y-12 py-16 md:grid-cols-[49%_42%] md:py-[9vw]"
     >
-      <Reveal className="max-w-2xl mb-12">
-        <p className="text-[11px] tracking-[0.32em] uppercase text-cream/70 mb-5">
-          In the class
-        </p>
-        <h2 className="font-serif text-[2rem] sm:text-4xl lg:text-5xl leading-[1.06] text-cream [letter-spacing:-0.4px]">
-          Three hours, start to finish.
+      <Link
+        href="/gallery"
+        className="group relative mx-auto block w-full max-w-lg pr-[31%] pb-[7%]"
+        aria-label="See class photos"
+      >
+        <span className="print relative block -rotate-4 pb-5 motion-safe:transition-transform motion-safe:group-hover:-rotate-6">
+          <Image
+            src={PHOTOS.folding.src}
+            alt={PHOTOS.folding.alt}
+            width={772}
+            height={1024}
+            sizes="(min-width: 768px) 30vw, 65vw"
+          />
+        </span>
+        <span className="print absolute bottom-0 right-0 block w-[47%] rotate-6 pb-5 motion-safe:transition-transform motion-safe:group-hover:rotate-9">
+          <Image
+            src={PHOTOS.basket.src}
+            alt={PHOTOS.basket.alt}
+            width={772}
+            height={1024}
+            sizes="(min-width: 768px) 20vw, 43vw"
+          />
+        </span>
+      </Link>
+      <div className="space-y-6 leading-relaxed text-brown-medium lg:text-lg">
+        <h2 className="font-serif text-[clamp(40px,4.4vw,84px)] leading-tight tracking-tight text-brown-dark">
+          In Haylee&rsquo;s <em className="script">kitchen</em>
         </h2>
-        <div className="w-14 h-px bg-golden-light/60 mt-6" />
-      </Reveal>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
-        <div className="flex flex-col">
-          {curriculum.map((item, i) => (
-            <Reveal
-              key={item.num}
-              delay={i * 0.08}
-              className={`flex gap-5 py-5.5 ${i > 0 ? "border-t border-golden-light/25" : ""}`}
-            >
-              <span className="font-serif text-[22px] text-golden-light w-9 flex-none">
-                {item.num}
-              </span>
-              <div>
-                <h3 className="font-serif text-xl text-cream">{item.title}</h3>
-                <p className="text-[14.5px] leading-relaxed text-cream/70 mt-1.5">
-                  {item.desc}
-                </p>
-              </div>
-            </Reveal>
-          ))}
+        <p>
+          I&rsquo;m Haylee, a food scientist and baker. We&rsquo;ll look for the bubbles that tell you
+          your starter is ready, then mix a batch and feel how the dough changes with each fold.
+        </p>
+        <p>
+          We&rsquo;ll share fresh bread before you go. You&rsquo;ll bring home a live starter, a feeding
+          and recipe card, and a loaf you shaped to bake in your own oven.
+        </p>
+        <div className="flex flex-wrap gap-6">
+          <Link className="text-link" href="/about">
+            Meet Haylee
+          </Link>
+          <Link className="text-link" href="/gallery">
+            See class photos
+          </Link>
         </div>
-
-        <Reveal
-          delay={0.15}
-          className="bg-brown-deep/40 border border-golden-light/20 rounded-3xl p-7 sm:p-9 backdrop-blur-[3px]"
-        >
-          <p className="text-[11px] tracking-[0.3em] uppercase text-golden-light/80">
-            You&rsquo;ll walk away with
-          </p>
-          <h3 className="font-serif text-2xl text-cream mt-2.5 mb-6">
-            More than a loaf.
-          </h3>
-          <ol className="flex flex-col gap-4">
-            {takeaways.map((item, i) => (
-              <li
-                key={item}
-                className="flex gap-4 items-baseline text-[14.5px] leading-normal text-cream/85"
-              >
-                <span className="font-serif text-base text-golden-light/90 w-6 flex-none tabular-nums">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                {item}
-              </li>
-            ))}
-          </ol>
-        </Reveal>
       </div>
     </section>
   );

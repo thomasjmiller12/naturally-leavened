@@ -6,7 +6,7 @@ export const metadata = { title: "Student reviews | Naturally Leavened" };
 export default function ReviewsPage() {
   return (
     <section className="max-w-5xl mx-auto px-6 lg:px-8 pt-28 lg:pt-36 pb-20 text-brown-dark">
-      <h1 className="font-serif text-5xl sm:text-6xl tracking-tight">Student reviews</h1>
+      <h1 className="page-title">Student <em className="script">reviews</em></h1>
       <Testimonials />
       <div className="mt-12 flex flex-wrap items-center justify-center gap-6">
         <Link

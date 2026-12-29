@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HAYLEE_PHONE_LABEL, HAYLEE_SMS_HREF, HAYLEE_TEL_HREF } from "@/lib/contact";
 
 export const metadata = { title: "Contact Haylee | Naturally Leavened" };
 
@@ -7,16 +8,16 @@ export default function ContactPage() {
   return (
     <section className="max-w-5xl mx-auto px-6 lg:px-8 pt-28 md:pt-36 pb-20 grid md:grid-cols-[1.4fr_1fr] items-center gap-16 text-brown-medium">
       <div>
-        <h1 className="font-serif text-5xl sm:text-6xl tracking-tight text-brown-dark">
-          Get in touch
+        <h1 className="page-title text-brown-dark">
+          Get in <em className="script">touch</em>
         </h1>
         <p className="mt-6 text-lg leading-relaxed">
           Have a question about a class or a custom loaf? Text me at{" "}
-          <a className="underline underline-offset-4 whitespace-nowrap" href="sms:+13855390544">
-            (385) 539-0544
+          <a className="underline underline-offset-4 whitespace-nowrap" href={HAYLEE_SMS_HREF}>
+            {HAYLEE_PHONE_LABEL}
           </a>{" "}
           or{" "}
-          <a className="underline underline-offset-4" href="tel:+13855390544">
+          <a className="underline underline-offset-4" href={HAYLEE_TEL_HREF}>
             give me a call
           </a>
           .
@@ -65,6 +66,7 @@ export default function ContactPage() {
           alt="Haylee smiling by the water"
           width={480}
           height={640}
+          loading="eager"
           sizes="320px"
         />
         <figcaption className="pt-2 text-center font-hand text-3xl text-olive">Haylee</figcaption>

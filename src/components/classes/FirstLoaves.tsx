@@ -21,7 +21,7 @@ const loaves = [
   },
 ];
 
-function LoafPrint({ loaf }: { loaf: (typeof loaves)[number] }) {
+function LoafPrint({ loaf, compact }: { loaf: (typeof loaves)[number]; compact: boolean }) {
   const [cut, setCut] = useState(false);
 
   return (
@@ -31,7 +31,9 @@ function LoafPrint({ loaf }: { loaf: (typeof loaves)[number] }) {
       onClick={() => setCut(!cut)}
       aria-label={cut ? `See the crust: ${loaf.crumb}` : `See inside: ${loaf.crust}`}
     >
-      <span className="relative block aspect-[4/5] [perspective:1200px]">
+      <span
+        className={`relative block [perspective:1200px] ${compact ? "aspect-square" : "aspect-[4/5]"}`}
+      >
         <span
           className={`block absolute inset-0 [transform-style:preserve-3d] motion-safe:transition-transform motion-safe:duration-500 ${cut ? "[transform:rotateY(180deg)]" : ""}`}
         >
@@ -45,15 +47,22 @@ function LoafPrint({ loaf }: { loaf: (typeof loaves)[number] }) {
                 src={`/images/students/${loaf.file}-${side}.webp`}
                 alt={loaf[side]}
                 fill
-                sizes="(max-width: 640px) 90vw, (max-width: 1152px) 32vw, 350px"
+                loading={!compact && side === "crust" ? "eager" : "lazy"}
+                sizes={
+                  compact
+                    ? "(max-width: 1152px) 31vw, 350px"
+                    : "(max-width: 640px) 90vw, (max-width: 1152px) 32vw, 350px"
+                }
                 className="object-cover"
               />
             </span>
           ))}
         </span>
       </span>
-      <span className="inline-flex items-center gap-2 py-2 text-olive font-hand text-2xl lg:text-3xl group-hover:underline underline-offset-4">
-        {cut ? "See the crust" : "See inside"}
+      <span
+        className={`inline-flex items-center gap-2 py-2 text-olive font-hand text-2xl lg:text-3xl group-hover:underline underline-offset-4 ${compact ? "max-sm:text-[clamp(15px,4vw,20px)] max-sm:py-0 max-sm:[&>svg]:hidden" : ""}`}
+      >
+        {cut ? "See crust" : "See inside"}
         <svg
           aria-hidden="true"
           className="w-5 h-5"
@@ -71,11 +80,13 @@ function LoafPrint({ loaf }: { loaf: (typeof loaves)[number] }) {
   );
 }
 
-export default function FirstLoaves() {
+export default function FirstLoaves({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="grid sm:grid-cols-3 gap-8 sm:gap-5 lg:gap-10 max-sm:max-w-sm mx-auto">
+    <div
+      className={`grid sm:grid-cols-3 sm:gap-5 lg:gap-10 mx-auto ${compact ? "grid-cols-3 gap-2 max-sm:[&>button]:p-1.5 max-sm:[&>button]:pb-1" : "gap-8 max-sm:max-w-sm"}`}
+    >
       {loaves.map((loaf) => (
-        <LoafPrint key={loaf.file} loaf={loaf} />
+        <LoafPrint key={loaf.file} loaf={loaf} compact={compact} />
       ))}
     </div>
   );
