@@ -9,8 +9,8 @@ export default function AboutPage() {
   return (
     <>
       <section className="mx-auto grid w-[var(--sheet)] max-w-6xl items-center justify-between gap-y-12 pt-32 pb-16 md:grid-cols-[45%_47%] lg:pt-44 lg:pb-28">
-        <div className="relative mx-auto max-w-lg pr-[19%] pb-[14%] max-md:order-last">
-          <div className="print taped relative -rotate-4">
+        <div className="relative mx-auto max-w-lg max-md:order-last max-md:w-full md:pr-[19%] md:pb-[14%]">
+          <div className="print taped relative -rotate-4 max-md:w-[84%]">
             <Image
               src="/images/haylee-portrait.jpg"
               alt="Haylee by the water"
@@ -23,7 +23,7 @@ export default function AboutPage() {
           <Link
             href="/gallery"
             aria-label="See class photos"
-            className="print absolute bottom-0 right-0 w-[69%] rotate-5 motion-safe:transition-transform motion-safe:hover:rotate-2"
+            className="print block w-[69%] rotate-5 max-md:mt-[7%] max-md:ml-auto md:absolute md:bottom-0 md:right-0 motion-safe:transition-transform motion-safe:hover:rotate-2"
           >
             <Image
               src={PHOTOS.table.src}
