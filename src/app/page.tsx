@@ -1,25 +1,28 @@
+import Link from "next/link";
 import Hero from "@/components/home/Hero";
-import WhatIsSourdough from "@/components/home/WhatIsSourdough";
-import FlourToLoaf from "@/components/home/FlourToLoaf";
+import NextClass from "@/components/home/NextClass";
 import InTheClass from "@/components/home/InTheClass";
 import BakeCTA from "@/components/home/BakeCTA";
 import ChristmasBakery from "@/components/seasonal/christmas/ChristmasBakery";
 import { CHRISTMAS_BAKERY_ENABLED } from "@/lib/christmas";
+import { HOME_REVIEW } from "@/lib/reviews";
 
 export default function Home() {
   return (
-    // The page "bakes" as you scroll: a single gradient warms the background
-    // from raw-dough cream to deep crust brown, while grain texture firms up
-    // toward the baked end. The footer's deep brown continues seamlessly.
-    <div className="relative isolate">
-      <div aria-hidden className="absolute inset-0 -z-10 bake-bg" />
-      <div aria-hidden className="absolute inset-0 -z-10 pointer-events-none bake-grain" />
+    <>
       <Hero />
-      <WhatIsSourdough />
-      <FlourToLoaf />
+      <NextClass />
       <InTheClass />
+      <section className="bg-[#452816] px-6 py-16 text-center text-cream lg:py-24">
+        <blockquote className="mx-auto mb-8 max-w-4xl text-balance font-serif text-[clamp(32px,3.45vw,60px)] leading-[1.13] italic tracking-tight">
+          &ldquo;{HOME_REVIEW}&rdquo;
+        </blockquote>
+        <Link href="/reviews" className="text-link text-golden-light hover:text-cream">
+          Read student reviews
+        </Link>
+      </section>
       <BakeCTA />
       {CHRISTMAS_BAKERY_ENABLED && <ChristmasBakery variant="corner" />}
-    </div>
+    </>
   );
 }

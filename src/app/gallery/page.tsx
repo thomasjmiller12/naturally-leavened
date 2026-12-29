@@ -7,8 +7,8 @@ export default function GalleryPage() {
   return (
     <section className="max-w-6xl mx-auto px-6 lg:px-8 pt-28 lg:pt-36 pb-20">
       <div className="flex flex-wrap justify-between items-baseline gap-5 mb-12">
-        <h1 className="font-serif text-5xl sm:text-6xl text-brown-dark tracking-tight">
-          Inside a class
+        <h1 className="page-title">
+          Inside a <em className="script">class</em>
         </h1>
         <Link href="/first-loaf" className="font-medium text-olive underline underline-offset-4">
           See the first loaves
