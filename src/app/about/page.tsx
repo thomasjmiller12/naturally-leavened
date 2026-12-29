@@ -122,6 +122,7 @@ export default function AboutPage() {
 
             {/* Text */}
             <motion.div
+              className="max-sm:transform-none! max-sm:opacity-100! motion-reduce:transform-none! motion-reduce:opacity-100!"
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
