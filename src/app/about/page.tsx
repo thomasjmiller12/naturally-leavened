@@ -22,6 +22,7 @@ export default function AboutPage() {
           </div>
           <Link
             href="/gallery"
+            aria-label="See class photos"
             className="print absolute bottom-0 right-0 w-[69%] rotate-5 motion-safe:transition-transform motion-safe:hover:rotate-2"
           >
             <Image
@@ -31,9 +32,6 @@ export default function AboutPage() {
               height={772}
               sizes="(min-width: 768px) 29vw, 60vw"
             />
-            <span className="block pt-1 text-center font-hand text-xl lg:text-3xl">
-              My kitchen table
-            </span>
           </Link>
         </div>
         <div className="space-y-6 text-brown-medium leading-relaxed lg:text-lg">
@@ -51,9 +49,9 @@ export default function AboutPage() {
             make it.
           </p>
           <p>
-            That&rsquo;s how Naturally Leavened started. Now I teach small classes at my kitchen table in
-            Castro Valley. We&rsquo;ll feel the dough change as we fold it and talk through what&rsquo;s
-            happening inside your loaf.
+            That&rsquo;s how Naturally Leavened started. Now I teach small classes in Castro Valley.
+            We&rsquo;ll feel the dough change as we fold it and talk through what&rsquo;s happening
+            inside your loaf.
           </p>
           <div className="flex flex-wrap items-center gap-6 pt-2">
             <Link className="book-link" href="/classes">

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useClassSessions } from "@/components/classes/useClassSessions";
 import { ClassPrice } from "@/components/seasonal/Holiday";
-import { nextAvailable, sessionLabels } from "@/lib/class-schedule";
+import { CLASS_SIZE, nextAvailable, sessionLabels } from "@/lib/class-schedule";
 
 export default function NextClass() {
   const schedule = useClassSessions();
@@ -27,7 +27,7 @@ export default function NextClass() {
           )}
         </span>
         <span className="col-span-2 row-start-2 flex items-center gap-4 divide-x divide-golden/60 text-sm md:gap-[2vw] md:text-[clamp(15px,1.2vw,19px)]">
-          <span className="pr-4 md:pr-[2vw]">{labels ? labels.hours : "Groups of 2–4"}</span>
+          <span className="pr-4 md:pr-[2vw]">{labels ? labels.hours : `Groups of ${CLASS_SIZE}`}</span>
           <ClassPrice />
         </span>
         <span className="text-link self-end md:self-center group-hover:text-golden-dark">

@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { PHOTOS } from "@/lib/class-photos";
 
 export default function InTheClass() {
   return (
@@ -9,25 +8,25 @@ export default function InTheClass() {
       className="mx-auto grid w-[var(--sheet)] scroll-mt-20 items-center justify-between gap-y-12 py-16 md:grid-cols-[49%_42%] md:py-[9vw]"
     >
       <Link
-        href="/gallery"
+        href="/first-loaf"
         className="group relative mx-auto block w-full max-w-lg pr-[31%] pb-[7%]"
-        aria-label="See class photos"
+        aria-label="See students’ first loaves"
       >
         <span className="print relative block -rotate-4 pb-5 motion-safe:transition-transform motion-safe:group-hover:-rotate-6">
           <Image
-            src={PHOTOS.folding.src}
-            alt={PHOTOS.folding.alt}
-            width={772}
-            height={1024}
+            src="/images/hero-boule.jpg"
+            alt="A round sourdough loaf with a deep golden crust"
+            width={1440}
+            height={1920}
             sizes="(min-width: 768px) 30vw, 65vw"
           />
         </span>
         <span className="print absolute bottom-0 right-0 block w-[47%] rotate-6 pb-5 motion-safe:transition-transform motion-safe:group-hover:rotate-9">
           <Image
-            src={PHOTOS.basket.src}
-            alt={PHOTOS.basket.alt}
-            width={772}
-            height={1024}
+            src="/images/classic-crumb.jpg"
+            alt="Two slices showing the open crumb of a sourdough loaf"
+            width={1440}
+            height={1920}
             sizes="(min-width: 768px) 20vw, 43vw"
           />
         </span>
@@ -41,8 +40,8 @@ export default function InTheClass() {
           your starter is ready, then mix a batch and feel how the dough changes with each fold.
         </p>
         <p>
-          We&rsquo;ll share fresh bread before you go. You&rsquo;ll bring home a live starter, a feeding
-          and recipe card, and a loaf you shaped to bake in your own oven.
+          We&rsquo;ll share fresh bread before you go. You&rsquo;ll take home a live starter, a recipe
+          card with feeding instructions, and the loaf you shaped, ready to bake.
         </p>
         <div className="flex flex-wrap gap-6">
           <Link className="text-link" href="/about">
